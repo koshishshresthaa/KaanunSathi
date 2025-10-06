@@ -7,6 +7,7 @@ from langchain_core.runnables import RunnablePassthrough
 from langchain_core.chat_history import BaseChatMessageHistory
 from langchain import hub
 import streamlit as st
+
 class Generation:
     '''
     
@@ -21,10 +22,32 @@ class Generation:
         return "\n\n".join(doc.page_content for doc in docs)
     
     def create_chain(self,retriever):
-        
-        '''
-        Function to create the retrieval chain with history
-        '''
+        """
+        Creates a retrieval chain with history awareness for processing user queries.
+        This function sets up a retrieval chain that incorporates a history-aware retriever 
+        and a language model (LLM) to process user queries in the context of Nepali laws. 
+        It ensures that the system can handle multi-turn conversations by reformulating 
+        user queries based on chat history and retrieving relevant information accordingly.
+        Args:
+            retriever: An instance of a retriever object used to fetch relevant documents 
+                       or context for answering user queries.
+        Returns:
+            A retrieval chain object that integrates history-aware query reformulation 
+            and context-based response generation.
+        Functionality:
+            - Defines a prompt template for generating responses based on Nepali laws.
+            - Creates a retrieval chain without history for initial processing.
+            - Constructs a history-aware retriever to reformulate user queries based on 
+              chat history.
+            - Combines the history-aware retriever with the retrieval chain to enable 
+              context-aware and multi-turn query handling.
+        Notes:
+            - The system is designed to provide accurate and context-specific answers 
+              strictly based on the provided context.
+            - If a query is outside the scope of the provided context, the system will 
+              respond with "Sorry, I don't know the answer to that question!".
+            - The system avoids generating answers for out-of-context or unrelated topics.
+        """
         
         #normal prompt 
         prompt = ChatPromptTemplate.from_messages([
@@ -86,11 +109,24 @@ class Generation:
     
 
     def generate_answer(self,chat_history,query,retriever):
-        '''
-        Function to generate the output.
-        '''
+    
+        """
+        Generates an answer to the given query based on the provided chat history and retriever.
+        This function creates a chain using the specified retriever and invokes it with the 
+        chat history and query as inputs. The response is processed to yield the answer word 
+        by word with a slight delay between each word.
+        Args:
+            chat_history (list): A list of previous chat messages to provide context for the query.
+            query (str): The input query for which an answer is to be generated.
+            retriever (object): An object used to retrieve relevant information for the query.
+        Yields:
+            str: Words from the generated answer, one at a time, with a trailing space.
+        Note:
+            The function introduces a delay of 0.05 seconds between yielding each word to simulate
+            a streaming response.
+        """
         
-       
+    
         chain=self.create_chain(retriever)
     
         

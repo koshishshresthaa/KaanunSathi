@@ -13,23 +13,32 @@ from langchain.chains.combine_documents import create_stuff_documents_chain
 from langchain.utils.math import cosine_similarity
 from models import embedding_model,llm
 
-
-
-# Data model
-# class RouteQuery(BaseModel):
-#     """Route a user query to the most relevant datasource."""
-
-#     datasource: Literal["TheLaborAct","PassportAct","ElectionCommissionAct"] = Field(
-#         ...,
-#         description="Given a user question choose which datasource would be most relevant for answering their question",
-#     )
-
         
 def get_contextname_collection(query:str,chat_history):
-    
-    '''
-    Returns the appropriate collection name based on the user query.
-    '''
+    """
+    Determines the appropriate collection name based on the user's query and chat history.
+    This function uses a vector store to retrieve the most relevant summary from a set of predefined summaries 
+    and maps the query to one of the predefined collection names. It also handles conversational context 
+    and ensures that the response is strictly based on the provided summaries.
+    Args:
+        query (str): The user's query or input.
+        chat_history: The chat history containing previous interactions with the user.
+    Returns:
+        str: A one-word response indicating the appropriate collection name from the predefined list 
+                ("TheLaborAct", "PassportAct", "ElectionCommissionAct"), or "Greetings" for general conversation, 
+                or "Invalid" if the query is out of scope.
+    Notes:
+        - The function uses a retriever to find the most relevant summary based on the query.
+        - If the query is conversational (e.g., greetings), the function responds with "Greetings".
+        - If the query is unrelated to the summaries, the function responds with "Invalid".
+        - The response is strictly limited to one word as per the predefined rules.
+        - The function assumes that the vector store and retriever are already initialized and persisted.
+    Example:
+        query = "What are the obligations of labor suppliers?"
+        chat_history = []
+        response = get_contextname_collection(query, chat_history)
+        print(response)  # Output: "TheLaborAct"
+    """
 
 
     laboract_summary='''The provided documentation appears to be a subset of the Labour Act of Nepal, which outlines the rules and regulations governing labor laws in Nepal. The documentation covers various aspects of labor laws, including definitions, licenses for labor suppliers, obligations of labor suppliers and main employers, provisions for industry or service of special nature, inspection, supervision, and monitoring, liability of labor, prohibition on collecting fees from labor, powers of inspectors or employees, obligations of inspectors or employees, assistance to inspectors or employees, report submission, power of office to give direction, labor audit, making applications in convenient offices, performance evaluation, and miscellaneous provisions.
