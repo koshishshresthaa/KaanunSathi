@@ -15,7 +15,7 @@ huggingface_api_key = os.getenv("HUGGINGFACE_API_KEY")
 # Define the LLM model
 llm = ChatGroq(
     temperature=0,
-    model="llama3-70b-8192",
+    model="llama-3.1-8b-instant",
     api_key=groq_api_key 
 )
 
