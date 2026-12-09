@@ -5,6 +5,7 @@ from langchain_chroma import Chroma
 from models import llm,embedding_model
 from streamlit_chat import message
 from collectionrouter import get_contextname_collection
+from raptor_retriever import get_raptor_retriever
 import time
 
 # chromavectorstore=Chroma(persist_directory="/kaggle/input/laboractvectorstore/vectorstore", embedding_function=embedding_model)
@@ -84,15 +85,9 @@ def main():
   
             else:
 
-                #refering to only that collection of the client according to user query
-                chromavectorstore= Chroma(
-                    persist_directory="./lawfinalvectorstore",
-                    collection_name=context_collection_name,
-                    embedding_function=embedding_model,
-                )
-
-
-                retriever=chromavectorstore.as_retriever()
+                #refering to only that act's RAPTOR tree according to user query
+                #(previously a Chroma collection in ./lawfinalvectorstore)
+                retriever=get_raptor_retriever(context_collection_name)
 
                 generate=Generation(llm)
      
