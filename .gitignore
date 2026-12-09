@@ -1,3 +1,12 @@
 lawfinalvectorstore/
 summaryvectorstore/
 .env
+
+# python
+.venv/
+__pycache__/
+*.pyc
+
+# RAPTOR summary cache (build_trees.py)
+.raptor_cache/
+.ruff_cache/

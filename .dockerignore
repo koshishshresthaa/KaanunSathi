@@ -1,0 +1,10 @@
+.git
+.venv
+.env
+frontend
+pdfs
+summaryvectorstore
+lawfinalvectorstore
+**/__pycache__
+.ruff_cache
+.raptor_cache

@@ -15,7 +15,9 @@ huggingface_api_key = os.getenv("HUGGINGFACE_API_KEY")
 # Define the LLM model
 llm = ChatGroq(
     temperature=0,
-    model="llama-3.1-8b-instant",
+    # llama-3.1-8b-instant was retired from Groq; gpt-oss-20b is the cheap/fast replacement
+    model=os.getenv("GROQ_MODEL", "openai/gpt-oss-20b"),
+    reasoning_effort="low",
     api_key=groq_api_key 
 )
 

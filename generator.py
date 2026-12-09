@@ -120,24 +120,22 @@ class Generation:
             query (str): The input query for which an answer is to be generated.
             retriever (object): An object used to retrieve relevant information for the query.
         Yields:
-            str: Words from the generated answer, one at a time, with a trailing space.
-        Note:
-            The function introduces a delay of 0.05 seconds between yielding each word to simulate
-            a streaming response.
+            str: Pieces of the answer, streamed from the LLM as they are generated.
         """
         
     
         chain=self.create_chain(retriever)
     
         
-        response = chain.invoke({
+        # Stream the answer token by token as the LLM generates it, instead of waiting for the
+        # whole answer and then replaying it word by word. Same chain, same prompts.
+        # The retrieval chain streams its output keys (input, chat_history, context, answer);
+        # only the "answer" pieces are text for the user.
+        for chunk in chain.stream({
         "chat_history": chat_history,
         "input": query,
-        })
-#         return response["answer"]
-    
-        for word in response['answer'].split():
-            yield word + " "
-            time.sleep(0.05)
+        }):
+            if chunk.get("answer"):
+                yield chunk["answer"]
     
     
