@@ -14,11 +14,6 @@ export type ChatEvent =
 
 export type HistoryMessage = { role: "user" | "assistant"; content: string };
 
-/** Wake the backend early (free hosting sleeps when idle). Errors are ignored. */
-export function pingBackend(): void {
-  fetch(`${API_URL}/api/health`, { cache: "no-store" }).catch(() => {});
-}
-
 /** POST /api/chat and call onEvent for each newline-delimited JSON event as it arrives. */
 export async function streamChat(
   message: string,

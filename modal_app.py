@@ -63,8 +63,8 @@ app = modal.App("kaanunsathi-api", image=image)
     secrets=[modal.Secret.from_name("kaanunsathi")],
     cpu=1.0,
     memory=2048,  # torch + two embedding models + the RAPTOR trees fit in ~1.5 GB
-    scaledown_window=300,  # stay warm 5 min after the last request, then scale to zero
-    max_containers=2,  # cost ceiling
+    scaledown_window=120,  # stay warm 2 min after the last request, then scale to zero
+    max_containers=1,  # cost ceiling: one container (serves up to 20 requests at once)
     timeout=300,
 )
 @modal.concurrent(max_inputs=20)  # one container serves many visitors at once
