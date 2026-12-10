@@ -98,7 +98,8 @@ To redeploy automatically on every push to `master`, create a Modal token
 2. Add the environment variable `NEXT_PUBLIC_API_URL` = the Modal URL from above.
 3. Deploy. Every push to `master` redeploys.
 
-Free-tier notes: the backend sleeps after 5 minutes without traffic and takes about a minute to wake
+Free-tier notes: the backend sleeps after 2 minutes without traffic and only wakes when someone asks a question,
+which takes about a minute
 (the UI says so while it waits). Groq's free tier allows about 8,000 tokens per minute and 200,000
 per day, so the API limits each visitor to a few questions per minute.
 

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { ACTS, SUGGESTIONS } from "@/lib/acts";
-import { pingBackend, streamChat, type HistoryMessage, type Source } from "@/lib/api";
+import { streamChat, type HistoryMessage, type Source } from "@/lib/api";
 import { LogoMark, Wordmark } from "./Logo";
 import { Markdown } from "./Markdown";
 import { Sources } from "./Sources";
@@ -33,9 +33,9 @@ export function Chat() {
   const bottomRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
-  // Restore the conversation from this browser, and wake the backend.
+  // Restore the conversation from this browser. (The backend is not pinged here: it only wakes
+  // when someone asks a question, so visitors who just look around cost nothing.)
   useEffect(() => {
-    pingBackend();
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
